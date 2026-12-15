@@ -100,6 +100,12 @@ export interface ChallengeModule {
   feedbackSuccess: string;
   feedbackError: string;
   clues: ChallengeClues;
+  /** Accessos directes opcionals per guiar el jugador cap a les apps clau */
+  quickLinks?: Array<{
+    app: AppId;
+    label: string;
+    detail: string;
+  }>;
 }
 
 export type GamePhase = 'briefing' | 'playing' | 'victory';

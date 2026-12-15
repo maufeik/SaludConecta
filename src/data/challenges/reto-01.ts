@@ -7,7 +7,24 @@ export const reto01: ChallengeModule = {
   title: 'Bloqueig de circuit a SaludGest 3.0',
   shortAlert: 'Ticket #SG-402 aturat: falta codi d’autorització vàlid',
   prompt:
-    'A SaludGest 3.0 hi ha un canvi de circuit bloquejat que connecta les autoritzacions del Centre C amb la programació quirúrgica de l’Hospital A. Revisa el ticket, comprova el procediment vigent a Carpetes compartides i localitza al Correu intern el codi d’autorització vàlid per desbloquejar-lo.',
+    'Un canvi de circuit a SaludGest 3.0 entre el Centre C i l’Hospital A ha quedat bloquejat. Per desbloquejar-lo, haureu de creuar la informació de tres eines de l’escriptori i introduir el codi d’autorització vàlid.',
+  quickLinks: [
+    {
+      app: 'saludgest',
+      label: '1. Obrir SaludGest 3.0',
+      detail: 'Llegeix el ticket #SG-402 per veure quins centres afecta.',
+    },
+    {
+      app: 'drive',
+      label: '2. Obrir Carpetes compartides',
+      detail: 'Comprova a la versió vigent qui té competència per autoritzar-ho.',
+    },
+    {
+      app: 'mail',
+      label: '3. Obrir Correu intern',
+      detail: 'Localitza el codi vàlid al correu de l’òrgan correcte.',
+    },
+  ],
   mechanic: {
     type: 'code',
     placeholder: 'Introdueix el codi (ex. XXX-000)',
@@ -40,7 +57,10 @@ export const reto01: ChallengeModule = {
         fields: [
           { label: 'Abast del canvi', value: 'Circuit compartit (Centre C -> Hospital A)' },
           { label: 'Viabilitat tècnica (Sistemes)', value: 'Validada (OK)' },
-          { label: 'Permisos usuari Laura', value: 'Només gestió administrativa (sense edició de circuit)' },
+          {
+            label: 'Permisos usuari Laura',
+            value: 'Només gestió administrativa (sense edició de circuit)',
+          },
           { label: 'Requisit pendent', value: 'Codi d’autorització de l’òrgan competent' },
         ],
       },

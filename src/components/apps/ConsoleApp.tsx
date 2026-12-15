@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowUp,
   CheckCircle2,
+  ExternalLink,
   Lightbulb,
   Lock,
   Send,
@@ -10,7 +11,7 @@ import {
 } from 'lucide-react';
 import { CHALLENGES } from '../../data/mission';
 import type { ValidationResult } from '../../state/useGameStore';
-import type { ChallengeModule } from '../../types/escape';
+import type { AppId, ChallengeModule } from '../../types/escape';
 
 interface ConsoleAppProps {
   activeChallengeId: string;
@@ -18,6 +19,7 @@ interface ConsoleAppProps {
   unlockedWords: Record<string, string>;
   hintsRevealed: Record<string, number>;
   onSelectChallenge: (id: string) => void;
+  onNavigateApp: (app: AppId) => void;
   onRevealHint: (id: string) => void;
   onSubmit: (challenge: ChallengeModule, answer: string | string[]) => ValidationResult;
 }
@@ -28,6 +30,7 @@ export function ConsoleApp({
   unlockedWords,
   hintsRevealed,
   onSelectChallenge,
+  onNavigateApp,
   onRevealHint,
   onSubmit,
 }: ConsoleAppProps) {
@@ -36,16 +39,16 @@ export function ConsoleApp({
   const revealedCount = hintsRevealed[challenge.id] ?? 0;
 
   const [codeValue, setCodeValue] = useState('');
-const [selectedIds, setSelectedIds] = useState<string[]>([]);
-const [orderIds, setOrderIds] = useState<string[]>(() =>
-  challenge.mechanic.type === 'order' ? challenge.mechanic.items.map((item) => item.id) : []
-);
-const [assemblyWords, setAssemblyWords] = useState<string[]>(() =>
-  challenge.mechanic.type === 'final-assembly'
-    ? challenge.mechanic.expectedWordsInOrder.map(() => '')
-    : []
-);
-const [feedback, setFeedback] = useState<ValidationResult | null>(null);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [orderIds, setOrderIds] = useState<string[]>(() =>
+    challenge.mechanic.type === 'order' ? challenge.mechanic.items.map((item) => item.id) : []
+  );
+  const [assemblyWords, setAssemblyWords] = useState<string[]>(() =>
+    challenge.mechanic.type === 'final-assembly'
+      ? challenge.mechanic.expectedWordsInOrder.map(() => '')
+      : []
+  );
+  const [feedback, setFeedback] = useState<ValidationResult | null>(null);
 
   const handleToggleOption = (id: string, multiple: boolean) => {
     if (!multiple) {
@@ -79,9 +82,9 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-5">
       {/* Selector de reptes */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {CHALLENGES.map((item) => {
           const solved = solvedIds.includes(item.id);
           const active = item.id === challenge.id;
@@ -92,55 +95,87 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
               onClick={() => onSelectChallenge(item.id)}
               className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                 active
-                  ? 'bg-slate-800 border-emerald-500/60'
-                  : 'bg-slate-900 border-slate-800 hover:border-slate-700'
+                  ? 'bg-teal-50 border-teal-400 shadow-xs'
+                  : 'bg-white border-slate-200 hover:border-slate-300'
               }`}
             >
               <div className="flex items-center justify-between text-xs mb-1">
-                <span className="font-mono text-slate-400">Repte {item.number}</span>
+                <span className="font-semibold text-slate-500">Repte {item.number}</span>
                 {solved ? (
-                  <Unlock className="w-3.5 h-3.5 text-emerald-400" />
+                  <Unlock className="w-3.5 h-3.5 text-teal-600" />
                 ) : (
-                  <Lock className="w-3.5 h-3.5 text-amber-400" />
+                  <Lock className="w-3.5 h-3.5 text-amber-500" />
                 )}
               </div>
-              <p className="text-xs font-medium text-slate-200 truncate">{item.center}</p>
+              <p className="text-xs font-medium text-slate-800 truncate">{item.center}</p>
             </button>
           );
         })}
       </div>
 
       {/* Targeta del repte actiu */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-        <div className="flex items-start justify-between gap-4">
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+        <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="text-xs uppercase tracking-wider text-emerald-400 font-semibold">
+            <span className="text-xs uppercase tracking-wider text-teal-700 font-semibold">
               Repte {challenge.number} · {challenge.center}
             </span>
-            <h2 className="text-xl font-bold mt-1">{challenge.title}</h2>
-            <p className="text-xs text-amber-300 mt-1">{challenge.shortAlert}</p>
+            <h2 className="text-xl font-bold text-slate-900 mt-1">{challenge.title}</h2>
+            <p className="text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 inline-block px-2.5 py-1 rounded-lg mt-2">
+              {challenge.shortAlert}
+            </p>
           </div>
           {isSolved && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 shrink-0">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              Resolt ({unlockedWords[challenge.id]})
+              {unlockedWords[challenge.id]}
             </span>
           )}
         </div>
 
-        <p className="text-sm text-slate-300 leading-relaxed">{challenge.prompt}</p>
+        <p className="text-sm text-slate-700 leading-relaxed">{challenge.prompt}</p>
+
+        {/* Botons guia d'investigació */}
+        {challenge.quickLinks && challenge.quickLinks.length > 0 && (
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <p className="text-xs uppercase tracking-wider font-semibold text-slate-500">
+              On investigar les pistes d’aquest repte
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {challenge.quickLinks.map((link) => (
+                <button
+                  key={link.label}
+                  type="button"
+                  onClick={() => onNavigateApp(link.app)}
+                  className="text-left bg-white hover:bg-teal-50/70 border border-slate-200 hover:border-teal-300 rounded-xl p-3 transition cursor-pointer space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-teal-700">
+                    <span>{link.label}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  </div>
+                  <p className="text-xs text-slate-600 leading-snug">{link.detail}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Formulari segons mecànica */}
         <form onSubmit={handleSubmit} className="space-y-4">
           {challenge.mechanic.type === 'code' && (
-            <input
-              type="text"
-              value={codeValue}
-              onChange={(e) => setCodeValue(e.target.value)}
-              placeholder={challenge.mechanic.placeholder}
-              disabled={isSolved}
-              className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm font-mono text-white focus:outline-none focus:border-emerald-400 disabled:opacity-50"
-            />
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-600">
+                Introdueix el codi trobat per desbloquejar el repte:
+              </label>
+              <input
+                type="text"
+                value={codeValue}
+                onChange={(e) => setCodeValue(e.target.value)}
+                placeholder={challenge.mechanic.placeholder}
+                disabled={isSolved}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm font-mono text-slate-900 focus:outline-none focus:border-teal-500 focus:bg-white disabled:opacity-50"
+              />
+            </div>
           )}
 
           {challenge.mechanic.type === 'select' && (
@@ -160,8 +195,8 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
                     }
                     className={`w-full text-left px-4 py-3 rounded-xl border text-sm transition cursor-pointer ${
                       checked
-                        ? 'bg-emerald-500/15 border-emerald-500 text-emerald-200'
-                        : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
+                        ? 'bg-teal-50 border-teal-500 text-teal-900 font-medium'
+                        : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
                     }`}
                   >
                     {opt.label}
@@ -182,10 +217,10 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
                 return (
                   <div
                     key={id}
-                    className="flex items-center justify-between gap-3 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm"
+                    className="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800"
                   >
                     <span>
-                      <strong className="text-emerald-400 mr-2">{idx + 1}.</strong>
+                      <strong className="text-teal-700 mr-2">{idx + 1}.</strong>
                       {item.label}
                     </span>
                     <div className="flex gap-1">
@@ -193,7 +228,7 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
                         type="button"
                         disabled={isSolved || idx === 0}
                         onClick={() => handleMoveOrder(idx, -1)}
-                        className="p-1.5 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-30 cursor-pointer"
+                        className="p-1.5 rounded bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
                       </button>
@@ -201,7 +236,7 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
                         type="button"
                         disabled={isSolved || idx === orderIds.length - 1}
                         onClick={() => handleMoveOrder(idx, 1)}
-                        className="p-1.5 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-30 cursor-pointer"
+                        className="p-1.5 rounded bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
                       </button>
@@ -213,7 +248,7 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
           )}
 
           {challenge.mechanic.type === 'final-assembly' && (
-            <div className="space-y-3 bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-300">
+            <div className="space-y-3 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700">
               <p className="leading-relaxed">{challenge.mechanic.template}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {assemblyWords.map((word, idx) => (
@@ -228,7 +263,7 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
                       next[idx] = e.target.value;
                       setAssemblyWords(next);
                     }}
-                    className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white"
+                    className="bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono text-slate-900"
                   />
                 ))}
               </div>
@@ -239,7 +274,7 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer"
+                className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer shadow-xs"
               >
                 <Send className="w-4 h-4" />
                 Validar resposta
@@ -249,7 +284,7 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
                 <button
                   type="button"
                   onClick={() => onRevealHint(challenge.id)}
-                  className="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-amber-300 text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-sm font-medium px-4 py-2.5 rounded-xl transition cursor-pointer"
                 >
                   <Lightbulb className="w-4 h-4" />
                   Demanar pista ({revealedCount}/{challenge.hints.length})
@@ -265,7 +300,7 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
             {challenge.hints.slice(0, revealedCount).map((hint, idx) => (
               <div
                 key={idx}
-                className="bg-amber-950/30 border border-amber-800/50 rounded-xl p-3 text-xs text-amber-200"
+                className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900"
               >
                 <strong>Pista {idx + 1}:</strong> {hint}
               </div>
@@ -278,8 +313,8 @@ const [feedback, setFeedback] = useState<ValidationResult | null>(null);
           <div
             className={`rounded-xl p-4 text-sm leading-relaxed border ${
               feedback.ok
-                ? 'bg-emerald-950/40 border-emerald-700 text-emerald-100'
-                : 'bg-rose-950/40 border-rose-800 text-rose-200'
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                : 'bg-rose-50 border-rose-300 text-rose-950'
             }`}
           >
             {feedback.message}
