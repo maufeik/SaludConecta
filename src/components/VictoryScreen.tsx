@@ -1,5 +1,5 @@
 import { CheckCircle2, KeyRound, RotateCcw } from 'lucide-react';
-import { CHALLENGES, MISSION_META } from '../data/mission';
+import { LEVELS, MISSION_META } from '../data/mission';
 
 interface VictoryScreenProps {
   unlockedWords: Record<string, string>;
@@ -22,7 +22,7 @@ export function VictoryScreen({ unlockedWords, attempts, onReset }: VictoryScree
         </div>
 
         <p className="text-sm text-slate-600 leading-relaxed">
-          Heu resolt tots els reptes actius ({CHALLENGES.length}/{CHALLENGES.length}) amb un total de{' '}
+          Heu resolt tots els reptes actius ({LEVELS.length}/{LEVELS.length}) amb un total de{' '}
           <strong className="text-slate-900">{totalAttempts}</strong> intents.
         </p>
 
@@ -32,12 +32,12 @@ export function VictoryScreen({ unlockedWords, attempts, onReset }: VictoryScree
             Paraules clau aconseguides
           </div>
           <div className="flex flex-wrap gap-2">
-            {CHALLENGES.map((challenge) => (
+            {LEVELS.map((level) => (
               <span
-                key={challenge.id}
+                key={level.id}
                 className="px-3 py-1 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 text-xs font-mono font-semibold"
               >
-                {unlockedWords[challenge.id] ?? challenge.rewardWord}
+                {unlockedWords[level.id] ?? level.rewardWord}
               </span>
             ))}
           </div>

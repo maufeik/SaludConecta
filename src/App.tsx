@@ -1,18 +1,10 @@
 import { BriefingScreen } from './components/BriefingScreen';
-import { DesktopShell } from './components/DesktopShell';
+import { GameShell } from './components/GameShell';
 import { VictoryScreen } from './components/VictoryScreen';
 import { useGameStore } from './state/useGameStore';
 
 export default function App() {
-  const {
-    state,
-    startMission,
-    setActiveApp,
-    setActiveChallenge,
-    revealNextHint,
-    submitAnswer,
-    resetMission,
-  } = useGameStore();
+  const { state, startMission, setActiveLevel, completeLevel, resetMission } = useGameStore();
 
   if (state.phase === 'briefing') {
     return <BriefingScreen onStart={startMission} />;
@@ -29,13 +21,11 @@ export default function App() {
   }
 
   return (
-    <DesktopShell
+    <GameShell
       state={state}
-      setActiveApp={setActiveApp}
-      setActiveChallenge={setActiveChallenge}
-      revealNextHint={revealNextHint}
-      submitAnswer={submitAnswer}
-      resetMission={resetMission}
+      onSelectLevel={setActiveLevel}
+      onCompleteLevel={completeLevel}
+      onReset={resetMission}
     />
   );
 }
