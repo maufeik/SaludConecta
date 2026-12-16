@@ -2,6 +2,9 @@ import { KeyRound, Lock, RotateCcw, Unlock } from 'lucide-react';
 import { LEVELS, MISSION_META } from '../data/mission';
 import type { GameState } from '../types/escape';
 import { WordleGame } from './games/WordleGame';
+import { PipesGame } from './games/PipesGame';
+import { HangmanGame } from './games/HangmanGame';
+import { MastermindGame } from './games/MastermindGame';
 
 interface GameShellProps {
   state: GameState;
@@ -105,6 +108,40 @@ export function GameShell({
             }
           />
         )}
+
+        {activeLevel.mechanic.type === 'pipes' && (
+          <PipesGame
+            key={activeLevel.id}
+            level={activeLevel}
+            mechanic={activeLevel.mechanic}
+            isSolved={isSolved}
+            onWin={(usedAttempts) =>
+              onCompleteLevel(activeLevel.id, activeLevel.rewardWord, usedAttempts)
+            }
+          />
+        )}
+        {activeLevel.mechanic.type === 'hangman' && (
+        <HangmanGame
+          key={activeLevel.id}
+          level={activeLevel}
+          mechanic={activeLevel.mechanic} 
+          isSolved={isSolved}
+          onWin={(usedAttempts) =>
+            onCompleteLevel(activeLevel.id, activeLevel.rewardWord, usedAttempts)
+          }
+        />
+      )}
+      {activeLevel.mechanic.type === 'mastermind' && (
+        <MastermindGame
+          key={activeLevel.id}
+          level={activeLevel}
+          mechanic={activeLevel.mechanic}
+          isSolved={isSolved}
+          onWin={(usedAttempts) =>
+            onCompleteLevel(activeLevel.id, activeLevel.rewardWord, usedAttempts)
+          }
+        />
+      )}
       </main>
     </div>
   );

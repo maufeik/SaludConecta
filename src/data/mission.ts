@@ -1,5 +1,8 @@
 import type { LevelModule } from '../types/escape';
 import { level01 } from './levels/level-01';
+import { level02 } from './levels/level-02';
+import { level03 } from './levels/level-03';
+import { level04 } from './levels/level-04';
 
 export const MISSION_META = {
   course: 'SaludConecta S.A. · Mòdul formatiu interactiu',
@@ -19,4 +22,4 @@ export const MISSION_META = {
   ],
 };
 
-export const LEVELS: LevelModule[] = [level01];
+export const LEVELS: LevelModule[] = [level01, level02, level03, level04];
