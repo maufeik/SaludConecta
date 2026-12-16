@@ -54,6 +54,7 @@ export function useGameStore() {
         : [...prev.solvedIds, levelId];
 
       const allSolved = nextSolved.length >= LEVELS.length;
+      const nextPending = LEVELS.find((l) => !nextSolved.includes(l.id));
 
       return {
         ...prev,
@@ -63,6 +64,7 @@ export function useGameStore() {
           ...prev.attempts,
           [levelId]: (prev.attempts[levelId] ?? 0) + usedAttempts,
         },
+        activeLevelId: nextPending ? nextPending.id : prev.activeLevelId,
         phase: allSolved ? 'victory' : prev.phase,
       };
     });
