@@ -6,6 +6,10 @@ export const level02: LevelModule = {
   center: 'Els 4 centres',
   title: 'Reconnectar la xarxa',
   subtitle: 'Toca les caselles per girar els cables i connectar CORP amb els 4 centres.',
+  storyTime: '07:15 h',
+storySender: 'INCIDÈNCIA #02 · Comunicat de Sistemes',
+storyBrief:
+  'Pel canal oficial es confirma que no és un ciberatac, però el bloqueig preventiu ha tallat l’enllaç entre seus. Reconnecta el servidor central (CORP) amb els 4 centres per recuperar la comunicació.',
   rewardWord: 'XARXA',
   learningTakeaway:
     'Cap centre pot operar aïllat: un tall de comunicació en un node bloqueja derivacions i circuits compartits entre l’Hospital A, l’Hospital B, el Centre C i la Residència D.',

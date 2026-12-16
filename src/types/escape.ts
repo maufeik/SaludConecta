@@ -33,8 +33,13 @@ export interface LevelModule {
   center: string;
   title: string;
   subtitle: string;
+  /** Hora narrativa dins la crisi (07:05 h - 07:55 h) */
+  storyTime: string;
+  /** Remitent de l'alerta entrant */
+  storySender: string;
+  /** Escena breu (2 línies) que connecta amb el repte anterior */
+  storyBrief: string;
   rewardWord: string;
-  /** Aprenentatge curt (2 línies) que apareix només en guanyar */
   learningTakeaway: string;
   mechanic: LevelMechanic;
 }

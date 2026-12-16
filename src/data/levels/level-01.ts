@@ -6,6 +6,10 @@ export const level01: LevelModule = {
   center: 'Xarxa SaludConecta',
   title: 'Tallar els rumors',
   subtitle: 'Descobreix la paraula clau en 6 intents (5 lletres, sense accents).',
+  storyTime: '07:05 h',
+  storySender: 'INCIDÈNCIA #01 · Sala de Control',
+  storyBrief:
+  'Acaben d’arribar 40 missatges de WhatsApp dient que SaludConecta ha patit un ciberatac. Abans de prendre cap decisió, descobreix per quina via s’ha de confirmar realment la crisi.',
   rewardWord: 'CANAL',
   learningTakeaway:
     'Els grups informals de WhatsApp generen versions contradictòries entre centres. Tota incidència o canvi operatiu s’ha de comunicar sempre pel canal oficial de SaludConecta.',

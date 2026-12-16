@@ -6,6 +6,10 @@ export const level05: LevelModule = {
   center: 'Serveis Corporatius · Sistemes',
   title: 'Estabilitzar el Servidor',
   subtitle: 'Posa els 9 nodes en verd. Tocar un node inverteix el seu estat i el dels veïns.',
+  storyTime: '07:45 h',
+storySender: 'INCIDÈNCIA #05 · Nucli del Servidor',
+storyBrief:
+  'En reobrir les cues ordenades, els nodes entren en bucle: activar un mòdul desajusta els seus veïns. Estabilitza els 9 nodes alhora per frenar l’efecte dòmino.',
   rewardWord: 'EQUIP',
   learningTakeaway:
     'Els canvis locals sense coordinació provoquen efecte dòmino: modificar un torn o un circuit en un centre altera els serveis connectats. Estabilitzar la xarxa exigeix actuar en equip.',

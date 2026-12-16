@@ -6,6 +6,10 @@ export const level04: LevelModule = {
   center: 'Xarxa Corporativa · Criteris',
   title: 'El Cadenat de Prioritats',
   subtitle: 'Dedueix el codi de 4 nodes (entre 6 possibles, sense repetir) en 7 intents.',
+  storyTime: '07:35 h',
+storySender: 'INCIDÈNCIA #04 · Cua de Peticions',
+storyBrief:
+  'Amb l’autorització activa, els centres, Sistemes i Direcció envien alertes alhora i col·lapsen el sistema. Obre el cadenat deduint l’ordre de prioritat exacte per desbloquejar la cua.',
   rewardWord: 'CRITERI',
   learningTakeaway:
     'Quan una incidència afecta diversos centres, improvisar prioritats genera colls d’ampolla. Unificar el criteri operatiu entre centres, Sistemes i Direcció assegura una resposta coordinada a tota la xarxa.',

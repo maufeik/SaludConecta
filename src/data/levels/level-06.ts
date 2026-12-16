@@ -6,6 +6,10 @@ export const level06: LevelModule = {
   center: 'Protocol Oficial · Avaluació',
   title: 'Reactivació del Protocol',
   subtitle: 'Completa les 5 regles oficials amb les paraules clau i descarta les 2 pràctiques trampa.',
+  storyTime: '07:55 h',
+storySender: 'ÚLTIMA PORTA · Reactivació General',
+storyBrief:
+  'Queden 5 minuts per al canvi de torn de les 08:00 h. El servidor exigeix signar el protocol oficial amb les 5 claus recuperades i purgar les pràctiques que van provocar el bloqueig.',
   rewardWord: 'ACTIU',
   learningTakeaway:
     'Has consolidat els 5 pilars operatius de SaludConecta: canal oficial, visió en xarxa, validació formal, criteri compartit i coordinació en equip, descartant la improvisació i els canals informals.',

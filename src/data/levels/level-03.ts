@@ -6,6 +6,10 @@ export const level03: LevelModule = {
   center: 'Centre C · SaludGest 3.0',
   title: 'Monitor de Xarxa',
   subtitle: 'Endevina la paraula clau abans que la senyal del servidor caigui a zero.',
+  storyTime: '07:25 h',
+storySender: 'INCIDÈNCIA #03 · Consola SaludGest 3.0',
+storyBrief:
+  'Els 4 centres tornen a tenir connexió física, però SaludGest 3.0 bloqueja el pegat de recuperació per falta de vistiplau. Identifica l’acció formal necessària abans que caigui la senyal.',
   rewardWord: 'VALIDA',
   learningTakeaway:
     'A SaludGest 3.0, Sistemes comprova la viabilitat tècnica, però cap canvi en circuits compartits entre centres es pot aplicar sense l’autorització de l’òrgan que el valida.',
