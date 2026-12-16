@@ -72,8 +72,45 @@ export interface MastermindMechanic {
   hint: string;
 }
 
+export interface LightsOutMechanic {
+  type: 'lights-out';
+  /** Mida del tauler (3 per a 3x3) */
+  size: number;
+  /** Etiquetes curtes per a cada node (length = size * size) */
+  labels: string[];
+  /** Estat inicial: true = estable (verd), false = en error (vermell) */
+  initialState: boolean[];
+  clue: string;
+  hint: string;
+}
+
+export interface ProtocolSlot {
+  id: string;
+  before: string;
+  after: string;
+  expectedChipId: string;
+  wrongFeedback: string;
+}
+
+export interface ProtocolChip {
+  id: string;
+  label: string;
+  /** Si existeix, la fitxa és una pràctica trampa i mostra aquest feedback en validar */
+  trapFeedback?: string;
+}
+
+export interface ProtocolMechanic {
+  type: 'protocol';
+  clue: string;
+  hint: string;
+  slots: ProtocolSlot[];
+  chips: ProtocolChip[];
+}
+
 export type LevelMechanic =
   | WordleMechanic
   | PipesMechanic
   | HangmanMechanic
-  | MastermindMechanic;
+  | MastermindMechanic
+  | LightsOutMechanic
+  | ProtocolMechanic;

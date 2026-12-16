@@ -5,6 +5,8 @@ import { WordleGame } from './games/WordleGame';
 import { PipesGame } from './games/PipesGame';
 import { HangmanGame } from './games/HangmanGame';
 import { MastermindGame } from './games/MastermindGame';
+import { LightsOutGame } from './games/LightsOutGame';
+import { ProtocolGame } from './games/ProtocolGame';
 
 interface GameShellProps {
   state: GameState;
@@ -142,6 +144,28 @@ export function GameShell({
           }
         />
       )}
+      {activeLevel.mechanic.type === 'lights-out' && (
+        <LightsOutGame
+          key={activeLevel.id}
+          level={activeLevel}
+          mechanic={activeLevel.mechanic}
+          isSolved={isSolved}
+          onWin={(usedAttempts) =>
+            onCompleteLevel(activeLevel.id, activeLevel.rewardWord, usedAttempts)
+          }
+        />
+      )}
+      {activeLevel.mechanic.type === 'protocol' && (
+          <ProtocolGame
+            key={activeLevel.id}
+            level={activeLevel}
+            mechanic={activeLevel.mechanic}
+            isSolved={isSolved}
+            onWin={(usedAttempts) =>
+              onCompleteLevel(activeLevel.id, activeLevel.rewardWord, usedAttempts)
+            }
+          />
+        )}
       </main>
     </div>
   );
